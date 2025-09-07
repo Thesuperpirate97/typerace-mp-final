@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Type Race — Multiplayer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🏁 Type Race — Multiplayer</h1>
+
+  <div id="views">
+    <!-- MENU -->
+    <section id="menu" class="panel active">
+      <h2>Main Menu</h2>
+      <div class="row">
+        <input id="nameInput" placeholder="Enter your name" />
+        <button id="saveNameBtn">Save Name</button>
+      </div>
+      <p id="coins">Coins: 0</p>
+      <div class="row">
+        <button id="garageBtn">Garage</button>
+        <button id="shopBtn">Shop</button>
+        <button id="profileBtn">Profile</button>
+      </div>
+      <hr>
+      <h3>Online Multiplayer</h3>
+      <div class="row">
+        <button id="startBtn">Start Race</button>
+      </div>
+    </section>
+
+    <!-- GARAGE -->
+    <section id="garage" class="panel">
+      <h2>Garage</h2>
+      <div id="carOptions" class="row"></div>
+      <div style="margin-top:12px;"><button class="secondary backBtn">Back</button></div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" class="panel">
+      <h2>Shop</h2>
+      <div id="shopOptions" class="row"></div>
+      <div style="margin-top:12px;"><button class="secondary backBtn">Back</button></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="panel">
+      <h2>Profile</h2>
+      <p>Name: <span id="profileName"></span></p>
+      <p>Equipped Car: <span id="profileCar"></span></p>
+      <p>Equipped Title: <span id="profileTitle"></span></p>
+      <h3>Titles</h3>
+      <div id="titles"></div>
+      <div style="margin-top:12px;"><button class="secondary backBtn">Back</button></div>
+    </section>
+
+    <!-- RACE -->
+    <section id="race" class="panel">
+      <h2>Race</h2>
+      <canvas id="gameCanvas" width="800" height="400"></canvas>
+      <p id="phrase"></p>
+      <input id="typeInput" placeholder="Type here..." />
+      <p id="raceInfo"></p>
+      <div style="margin-top:12px;">
+        <button class="secondary backBtn">⬅ Return to Menu</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Admin Panel (only for SupaRed) -->
+  <div id="adminPanel">
+    <h3>⚡ Admin Panel ⚡</h3>
+    <button id="adminWin">🏁 Instant Win</button>
+    <button id="adminUnlock">🚗 Unlock All Cars</button>
+    <button id="adminCoins">💰 Infinite Coins</button>
+    <button id="adminFlame">🔥 Get Flame</button>
+    <button id="adminLava">🌋 Get Lava</button>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
